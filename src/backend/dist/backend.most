@@ -1,0 +1,85 @@
+// Version: 1.0.0
+type ActiveRoute__1026990094 =
+  {
+    destination : Text;
+    estimatedTime : Int;
+    id : Text;
+    origin : Text;
+    status : Text;
+    vehicleId : Text;
+    waypoints : [Waypoint__645947685]
+  };
+type EdgeCase__295299830 =
+  {
+    description : Text;
+    edgeType : Text;
+    id : Text;
+    lat : Float;
+    lng : Float;
+    location : Text;
+    timestamp : Int
+  };
+type EmergencyRequest__798700825 =
+  {
+    destination : Text;
+    id : Text;
+    originLat : Float;
+    originLng : Float;
+    routeId : ?Text;
+    status : Text;
+    timestamp : Int;
+    vehicleId : Text;
+    vehicleType : Text
+  };
+type Nat__490723111 = Nat__920180692;
+type Nat__920180692 = Nat;
+type User__933515552 =
+  {
+    email : Text;
+    id : Text;
+    idProofUrl : Text;
+    passwordHash : Text;
+    role : Text
+  };
+type Vehicle__138210770 =
+  {
+    id : Text;
+    lat : Float;
+    lng : Float;
+    routeId : ?Text;
+    status : Text;
+    vehicleType : Text
+  };
+type Waypoint__645947685 = {lat : Float; lng : Float};
+actor {
+  stable activeRoutes :
+    {
+      var blockIndex : Nat__490723111;
+      var blocks : [var [var ?ActiveRoute__1026990094]];
+      var elementIndex : Nat__490723111
+    };
+  stable edgeCases :
+    {
+      var blockIndex : Nat__490723111;
+      var blocks : [var [var ?EdgeCase__295299830]];
+      var elementIndex : Nat__490723111
+    };
+  stable emergencyRequests :
+    {
+      var blockIndex : Nat__490723111;
+      var blocks : [var [var ?EmergencyRequest__798700825]];
+      var elementIndex : Nat__490723111
+    };
+  stable users :
+    {
+      var blockIndex : Nat__490723111;
+      var blocks : [var [var ?User__933515552]];
+      var elementIndex : Nat__490723111
+    };
+  stable vehicles :
+    {
+      var blockIndex : Nat__490723111;
+      var blocks : [var [var ?Vehicle__138210770]];
+      var elementIndex : Nat__490723111
+    }
+};

@@ -1,0 +1,88 @@
+type Waypoint = 
+ record {
+   lat: float64;
+   lng: float64;
+ };
+type Vehicle = 
+ record {
+   id: text;
+   lat: float64;
+   lng: float64;
+   routeId: opt text;
+   status: text;
+   vehicleType: text;
+ };
+type User = 
+ record {
+   email: text;
+   id: text;
+   idProofUrl: text;
+   passwordHash: text;
+   role: text;
+ };
+type Result_1 = 
+ variant {
+   err: text;
+   ok: ActiveRoute;
+ };
+type Result = 
+ variant {
+   err: text;
+   ok: text;
+ };
+type EmergencyRequest = 
+ record {
+   destination: text;
+   id: text;
+   originLat: float64;
+   originLng: float64;
+   routeId: opt text;
+   status: text;
+   timestamp: int;
+   vehicleId: text;
+   vehicleType: text;
+ };
+type EdgeCase = 
+ record {
+   description: text;
+   edgeType: text;
+   id: text;
+   lat: float64;
+   lng: float64;
+   location: text;
+   timestamp: int;
+ };
+type ActiveRoute = 
+ record {
+   destination: text;
+   estimatedTime: int;
+   id: text;
+   origin: text;
+   status: text;
+   vehicleId: text;
+   waypoints: vec Waypoint;
+ };
+service : {
+  addEdgeCase: (edgeType: text, location: text, description: text, lat:
+   float64, lng: float64) -> (text);
+  approveEmergencyRequest: (requestId: text, assignedVehicleType: text) ->
+   (Result_1);
+  createEmergencyRequest: (vehicleType: text, vehicleId: text, originLat:
+   float64, originLng: float64, destination: text) -> (text);
+  denyEmergencyRequest: (requestId: text) -> (Result);
+  getActiveRoutes: () -> (vec ActiveRoute) query;
+  getEdgeCases: () -> (vec EdgeCase) query;
+  getEmergencyRequests: () -> (vec EmergencyRequest) query;
+  getSystemState: () ->
+   (record {
+      activeRoutes: vec ActiveRoute;
+      edgeCases: vec EdgeCase;
+      emergencyRequests: vec EmergencyRequest;
+      vehicles: vec Vehicle;
+    }) query;
+  getVehicles: () -> (vec Vehicle) query;
+  loginUser: (email: text, passwordHash: text) -> (opt User) query;
+  registerUser: (email: text, passwordHash: text, role: text, idProofUrl:
+   text) -> (Result);
+  removeEdgeCase: (id: text) -> (Result);
+}

@@ -1,0 +1,24 @@
+{
+  "overview": "An AI-based autonomous traffic management system with 4 role-based dashboards (Emergencies, Control Panel, Traffic Police, User), live map with geolocation, emergency dispatch workflow, edge case handling, and simulated traffic prediction chatboard.",
+  "features": [
+    "4 role dashboards: Emergencies, Control Panel, Traffic Police, User",
+    "Emergency dispatch with vehicle type, ID, and destination",
+    "Control Panel approval workflow broadcasting routes to all dashboards",
+    "Live simulated map with congestion colors and vehicle markers",
+    "Traffic Police edge case management (construction, events, closures)",
+    "AI traffic prediction chatboard on all panels",
+    "Login/registration for Control Panel and Traffic Police with ID file upload",
+    "Dynamic routing algorithm for approved emergency vehicles",
+    "3-second polling for real-time sync across all panels"
+  ],
+  "category": "productivity",
+  "tags": [
+    "traffic",
+    "ai",
+    "emergency",
+    "routing",
+    "management",
+    "simulation"
+  ],
+  "last_updated": "2026-04-10T22:06:21.959Z"
+}
